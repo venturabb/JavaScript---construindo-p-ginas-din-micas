@@ -1,3 +1,5 @@
+import gerarDataPorExtenso from "./gerarDataPorExtenso.js";
+
 const itemASerAdicionado = document.getElementById("input-item");
 let contador = 0;
 
@@ -27,12 +29,9 @@ export function criarItemLista() {
   nomeNovoItem.innerText = itemASerAdicionado.value;
 
   // componentes da data por extenso
-  const diaDaSemana = new Date().toLocaleDateString("pt-br", { weekday: "long" });
-  const diaMesAno = new Date().toLocaleDateString("pt-br");
-  const horario = new Date().toLocaleTimeString("pt-br", { hour: "2-digit", minute: "2-digit" });
-  const dataPorExtenso = `${diaDaSemana} (${diaMesAno}) às ${horario}`;
   const dataEHoraDoNovoItem = document.createElement("p");
   dataEHoraDoNovoItem.classList.add("texto-data");
+  const dataPorExtenso = gerarDataPorExtenso();
   dataEHoraDoNovoItem.innerText = dataPorExtenso;
 
   // risca texto se checkbox está selecionada
