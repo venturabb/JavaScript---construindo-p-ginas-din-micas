@@ -4,6 +4,17 @@ const itemASerAdicionado = document.getElementById("input-item");
 const botaoAdicionar = document.getElementById("adicionar-item");
 let contador = 0;
 
+const mensagemListaVazia = document.querySelector(".mensagem-lista-vazia");
+
+function verSeListaEstaVazia() {
+  const itensDaLista = listaDeCompras.querySelectorAll("li");
+  if (itensDaLista.length === 0) {
+    mensagemListaVazia.style.display = "block";
+  } else {
+    mensagemListaVazia.style.display = "none";
+  }
+}
+
 botaoAdicionar.addEventListener("click", (evento) => {
   evento.preventDefault();
   // console.log(itemASerAdicionado.value);
@@ -58,4 +69,6 @@ botaoAdicionar.addEventListener("click", (evento) => {
   novoItemLista.appendChild(containerNovoItemLista);
   novoItemLista.appendChild(dataEHoraDoNovoItem);
   listaDeCompras.appendChild(novoItemLista);
+
+  verSeListaEstaVazia();
 });
