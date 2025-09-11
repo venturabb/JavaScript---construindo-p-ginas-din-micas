@@ -38,8 +38,15 @@ export function criarItemLista() {
   checkboxDoNovoItem.addEventListener("click", () => {
     if (checkboxDoNovoItem.checked) {
       nomeNovoItem.style.textDecoration = "line-through";
+      // atualiza data e hora
+      dataEHoraDoNovoItem.classList.remove("texto-data");
+      dataEHoraDoNovoItem.classList.add("texto-data");
+      const dataPorExtenso = gerarDataPorExtenso();
+      dataEHoraDoNovoItem.innerText = dataPorExtenso;
     } else {
+      // reverte data e hora para horário original
       nomeNovoItem.style.textDecoration = "none";
+      dataEHoraDoNovoItem.innerText = dataPorExtenso;
     }
   });
 
